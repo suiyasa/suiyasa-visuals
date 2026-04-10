@@ -10,7 +10,37 @@
         rel="stylesheet">
     <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
     <!-- FontAwesome Placeholder -->
+    <style>
+        .toast-animation {
+            animation: slideIn 0.5s ease-out forwards;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(28px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
 </head>
+<div id="toast" style="display: none;"
+    class="fixed bottom-10 right-10 bg-green-600 text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 z-[100] toast-animation">
+    <div class="bg-white/20 p-1 rounded-full flex-shrink-0">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="text-white">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+    </div>
+    <div class="flex flex-col">
+        <span class="font-bold text-lg">送信完了！</span>
+        <span class="text-sm text-green-100">内容を確認次第、ご連絡いたします。</span>
+    </div>
+</div>
 
 <body>
     <div class="cursor"></div>
@@ -38,7 +68,7 @@
         <section id="hero" class="hero">
             <div class="hero-bg">
                 <video autoplay loop muted playsinline class="hero-image">
-                    <source src="video/Timeline 1.mp4" type="video/mp4">
+                    <source src="video/y,n2_1.mp4" type="video/mp4">
                     Before uploading to the website, please convert your video.
                 </video>
                 <div class="overlay"></div>
@@ -201,7 +231,8 @@
                     <h3 class="subsection-title">個人作品</h3>
                     <p class="subsection-subtitle">個人制作・実験的映像</p>
                     <div class="portfolio-grid">
-                        <a href="https://www.instagram.com/reel/DKFTJqGvuBR/" target="_blank" rel="noopener" class="portfolio-item instagram-item">
+                        <a href="https://www.instagram.com/reel/DKFTJqGvuBR/" target="_blank" rel="noopener"
+                            class="portfolio-item instagram-item">
                             <div class="portfolio-thumb">
                                 <img src="https://i.ytimg.com/vi/p5fjkQDqMnQ/hqdefault.jpg" alt="Instagram Reel"
                                     loading="lazy" style="filter: brightness(0.6);">
@@ -269,15 +300,42 @@
     <footer class="footer">
         <div class="container footer-content">
             <div class="social-links">
-                <a href="https://www.instagram.com/suiyasa/" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
-                <a href="https://www.youtube.com/@suissiu" target="_blank" rel="noopener" aria-label="YouTube">YouTube</a>
+                <a href="https://www.instagram.com/suiyasa/" target="_blank" rel="noopener"
+                    aria-label="Instagram">Instagram</a>
+                <a href="https://www.youtube.com/@suissiu" target="_blank" rel="noopener"
+                    aria-label="YouTube">YouTube</a>
                 <a href="https://x.com/suiyasa" target="_blank" rel="noopener" aria-label="X">X</a>
             </div>
             <p class="copyright">&copy; 2026 Suiyasa Visuals. All Rights Reserved.</p>
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js">window.addEventListener('load', () => {
+            // URLに #success が付いていたら実行
+            if (window.location.hash === "#success") {
+                const toast = document.getElementById('toast');
+
+                // 1. まず display: flex にして要素自体は存在させるが、まだ透明で下にある
+                toast.style.display = 'flex';
+
+                // 2. 0.1秒後に 'show' クラスを追加して、ふわっと登場させるアニメーションを開始
+                setTimeout(() => {
+                    toast.classList.add('show');
+                }, 100);
+
+                // 3. 4秒後に 'show' クラスを削除して、退場アニメーションを開始
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 4000);
+
+                // 4. アニメーション完了後（さらに0.5秒後）に display: none にして完全に消す
+                setTimeout(() => {
+                    toast.style.display = 'none';
+                    // URLの #success を消して、リロードしても何度も出ないようにする
+                    history.replaceState(null, null, window.location.pathname);
+                }, 4500);
+            }
+        });</script>
 </body>
 
 </html>
